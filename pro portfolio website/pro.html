@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Marden Barangan | Portfolio • CV • Certificates</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-body: #fefefe;
+      --bg-surface: #ffffff;
+      --text-primary: #171717;
+      --text-secondary: #4b5563;
+      --accent: #3b82f6;
+      --accent-dark: #2563eb;
+      --border-light: #e5e7eb;
+      --card-shadow: 0 8px 20px rgba(0, 0, 0, 0.03), 0 2px 6px rgba(0, 0, 0, 0.05);
+      --hover-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.1);
+      --tag-bg: #f1f5f9;
+      --footer-bg: #f8fafc;
+      --transition: all 0.25s ease;
+    }
+
+    body.dark {
+      --bg-body: #0a0c10;
+      --bg-surface: #14181f;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --border-light: #2d3a44;
+      --tag-bg: #1e293b;
+      --footer-bg: #0f1217;
+      --card-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-body);
+      color: var(--text-primary);
+      line-height: 1.5;
+      transition: background 0.3s, color 0.2s;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      background: var(--bg-surface);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-light);
+      z-index: 100;
+      padding: 1rem 0;
+    }
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .logo a {
+      font-size: 1.7rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), #8b5cf6);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: var(--text-primary);
+      transition: var(--transition);
+    }
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+    .theme-toggle {
+      background: var(--tag-bg);
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+      padding: 0.5rem 0.8rem;
+      border-radius: 2rem;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    section {
+      padding: 5rem 0;
+      scroll-margin-top: 80px;
+    }
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 2.5rem;
+      position: relative;
+      display: inline-block;
+    }
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4rem 0 3rem;
+    }
+    .hero-grid {
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+    .hero-content {
+      flex: 1;
+    }
+    .hero-badge {
+      background: var(--tag-bg);
+      display: inline-block;
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      margin-bottom: 1.5rem;
+      color: var(--accent);
+    }
+    .hero-content h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .hero-highlight {
+      color: var(--accent);
+    }
+    .hero-desc {
+      font-size: 1.2rem;
+      color: var(--text-secondary);
+      margin: 1.5rem 0;
+      max-width: 550px;
+    }
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.8rem 1.8rem;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: var(--transition);
+      cursor: pointer;
+      border: none;
+      font-size: 1rem;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+    }
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      border: 1px solid var(--border-light);
+      color: var(--text-primary);
+      background: var(--bg-surface);
+    }
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* Tilt/Necktie effect */
+    .hero-avatar {
+      flex: 0.8;
+      text-align: center;
+      cursor: pointer;
+    }
+    .tilt-container {
+      perspective: 800px;
+      width: fit-content;
+      margin: 0 auto;
+    }
+    .tilt-inner {
+      position: relative;
+      width: 260px;
+      height: 260px;
+      transition: transform 0.1s ease-out;
+      transform-style: preserve-3d;
+      border-radius: 50%;
+      box-shadow: 0 25px 40px -12px rgba(0,0,0,0.2);
+    }
+    .main-avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid var(--bg-surface);
+      display: block;
+    }
+    .second-avatar-img {
+      position: absolute;
+      bottom: 10px;
+      right: 5px;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--bg-surface);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    @media (max-width: 768px) {
+      .tilt-inner { width: 200px; height: 200px; }
+      .second-avatar-img { width: 60px; height: 60px; bottom: 5px; right: 0; }
+    }
+
+    /* Fire modal */
+    .fire-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.3s;
+    }
+    .fire-modal.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    .modal-content {
+      position: relative;
+      max-width: 85vw;
+      max-height: 85vh;
+      border-radius: 2rem;
+      overflow: hidden;
+      animation: modalPop 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+    .fire-bg {
+      background: radial-gradient(circle at 30% 20%, #ff4d00, #ff9a00, #ff2a00);
+      padding: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: fireFlicker 0.15s infinite alternate;
+      border-radius: 1.5rem;
+    }
+    .fire-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-radial-gradient(circle at 20% 40%, rgba(255,100,0,0.5) 0px, rgba(255,50,0,0.3) 2px, transparent 4px);
+      pointer-events: none;
+      border-radius: inherit;
+      animation: fireGlow 0.8s infinite alternate;
+    }
+    .modal-img {
+      display: block;
+      max-width: 100%;
+      max-height: 70vh;
+      border-radius: 1.2rem;
+    }
+    .close-modal-btn {
+      position: absolute;
+      top: -12px;
+      right: -12px;
+      background: #1e1e2faa;
+      color: white;
+      border-radius: 50%;
+      width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      cursor: pointer;
+      border: 2px solid #ff8c00;
+    }
+    @keyframes fireFlicker {
+      0% { background: radial-gradient(circle at 30% 20%, #ff5e00, #ff8c00, #dc2f02); }
+      100% { background: radial-gradient(circle at 70% 80%, #ff2a00, #ffb347, #ff6500); }
+    }
+    @keyframes fireGlow {
+      0% { opacity: 0.6; filter: blur(0px);}
+      100% { opacity: 1; filter: blur(2px);}
+    }
+    @keyframes modalPop {
+      from { transform: scale(0.85); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* Skills Section */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .skill-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 2rem;
+      padding: 0.8rem 1rem;
+      text-align: center;
+      transition: all 0.2s;
+      font-weight: 500;
+    }
+    .skill-card i {
+      margin-right: 0.5rem;
+      color: var(--accent);
+    }
+    .skill-card:hover {
+      transform: translateY(-3px);
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+    .skill-card:hover i {
+      color: white;
+    }
+
+    /* Projects & Certificates Grid (with scroll animation) */
+    .projects-grid, .certificates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    .project-card, .cert-card {
+      background: var(--bg-surface);
+      border-radius: 1.5rem;
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: var(--card-shadow);
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.2s;
+    }
+    .project-card.visible, .cert-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .project-card:hover, .cert-card:hover {
+      transform: translateY(-8px) scale(1.01);
+      box-shadow: var(--hover-shadow);
+    }
+    .project-video-container {
+      width: 100%;
+      background: #000;
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+    }
+    .project-video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .project-info, .cert-info {
+      padding: 1.5rem;
+    }
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+    .tech-stack span {
+      background: var(--tag-bg);
+      padding: 0.2rem 0.7rem;
+      border-radius: 20px;
+      font-size: 0.7rem;
+    }
+    .cert-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+    }
+    .cert-title {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .cert-issuer, .cert-date {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1100;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.2s;
+    }
+    .lightbox.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 90vh;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    /* CV Section */
+    .cv-section {
+      background: var(--bg-surface);
+      border-radius: 1.8rem;
+      padding: 2rem;
+      border: 1px solid var(--border-light);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+    .btn-cv {
+      background: var(--accent);
+      color: white;
+      padding: 0.9rem 2rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .btn-cv:hover {
+      background: var(--accent-dark);
+    }
+
+    /* Contact */
+    .contact-wrapper {
+      display: flex;
+      gap: 3rem;
+      flex-wrap: wrap;
+      background: var(--bg-surface);
+      border-radius: 2rem;
+      padding: 2rem;
+      border: 1px solid var(--border-light);
+    }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      background: var(--bg-body);
+      border: 1px solid var(--border-light);
+      border-radius: 1rem;
+      font-family: inherit;
+    }
+    .submit-btn {
+      background: var(--accent);
+      color: white;
+      border: none;
+      width: 100%;
+      padding: 0.9rem;
+      border-radius: 2rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    footer {
+      background: var(--footer-bg);
+      border-top: 1px solid var(--border-light);
+      padding: 2rem 0;
+      text-align: center;
+    }
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.8rem;
+      margin: 1rem 0;
+    }
+    .social-links a {
+      color: var(--text-secondary);
+      font-size: 1.4rem;
+    }
+    .back-to-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--accent);
+      color: white;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.3s;
+      border: none;
+    }
+    .back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+    }
+    @media (max-width: 768px) {
+      .hero-content h1 { font-size: 2.2rem; }
+      .skills-grid { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container nav-container">
+    <div class="logo"><a href="#">Marden<span class="hero-highlight">.</span>dev</a></div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#certificates">Certificates</a>
+      <a href="#cv">CV</a>
+      <a href="#contact">Contact</a>
+      <button class="theme-toggle" id="darkmode-toggle"><i class="fas fa-moon"></i> <span>Dark</span></button>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge"><i class="fas fa-laptop-code"></i> Computer Engineering • Frontend Developer</div>
+        <h1>Marden <span class="hero-highlight">Barangan</span></h1>
+        <p class="hero-desc">Computer Engineering student & intern with hands-on experience in web dev, embedded systems, and IoT. Building smart solutions with clean code.</p>
+        <div class="btn-group">
+          <a href="#projects" class="btn btn-primary"><i class="fas fa-folder-open"></i> Explore my work</a>
+          <a href="#cv" class="btn btn-outline"><i class="fas fa-download"></i> Download CV</a>
+        </div>
+      </div>
+      <div class="hero-avatar" id="profileAvatarTrigger">
+        <div class="tilt-container" id="tiltContainer">
+          <div class="tilt-inner">
+            <img src="den.jpg" alt="Marden Barangan" class="main-avatar-img">
+            <img src="den.jpg" alt="Second image" class="second-avatar-img">
+          </div>
+        </div>
+        <p style="font-size: 0.8rem; margin-top: 12px; color: var(--accent);"><i class="fas fa-fire"></i> Click for fire magic!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills">
+    <div class="container">
+      <h2 class="section-title">⚡ Technical Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-card"><i class="fab fa-html5"></i> HTML5</div>
+        <div class="skill-card"><i class="fab fa-css3-alt"></i> CSS3</div>
+        <div class="skill-card"><i class="fab fa-js"></i> JavaScript</div>
+        <div class="skill-card"><i class="fab fa-python"></i> Python</div>
+        <div class="skill-card"><i class="fas fa-code"></i> C++</div>
+        <div class="skill-card"><i class="fas fa-code"></i> C</div>
+        <div class="skill-card"><i class="fab fa-react"></i> React</div>
+        <div class="skill-card"><i class="fab fa-figma"></i> Figma</div>
+        <div class="skill-card"><i class="fas fa-paintbrush"></i> Canva</div>
+        <div class="skill-card"><i class="fab fa-node-js"></i> Node.js</div>
+        <div class="skill-card"><i class="fas fa-microchip"></i> Embedded Systems</div>
+        <div class="skill-card"><i class="fas fa-plug"></i> Arduino</div>
+        <div class="skill-card"><i class="fas fa-shield-alt"></i> IoT Security</div>
+        <div class="skill-card"><i class="fas fa-tools"></i> Embedded Technician</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects">
+    <div class="container">
+      <h2 class="section-title">Featured projects</h2>
+      <div class="projects-grid" id="projectsGrid">
+        <div class="project-card">
+          <div class="project-video-container">
+            <video class="project-video" controls preload="metadata">
+              <source src="arduino-projects.mp4" type="video/mp4">
+              Your browser does not support video.
+            </video>
+          </div>
+          <div class="project-info">
+            <h3>Measuring Height Devices</h3>
+            <p>Embedded automation using C++ & sensors for data logging.</p>
+            <div class="tech-stack"><span>Arduino</span><span>C++</span><span>Sensors</span></div>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-video-container">
+            <video class="project-video" controls preload="metadata">
+              <source src="video.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="project-info">
+            <h3>Student Management System</h3>
+            <p>Responsive dashboards for real-time data visualization.</p>
+            <div class="tech-stack"><span>HTML/CSS</span><span>JavaScript</span><span>API</span></div>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-video-container">
+            <video class="project-video" controls preload="metadata">
+              <source src="wind.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="project-info">
+            <h3>Wind-Solar Charging Station</h3>
+            <p>IoT prototype with alert mechanisms.</p>
+            <div class="tech-stack"><span>Python</span><span>IoT</span><span>MQTT</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certificates Section -->
+  <section id="certificates">
+    <div class="container">
+      <h2 class="section-title">📜 Certifications</h2>
+      <div class="certificates-grid" id="certificatesGrid">
+        <div class="cert-card" data-full-img="IITES.png">
+          <img class="cert-img" src="Intro.png" alt="Intro to IoT">
+          <div class="cert-info">
+            <div class="cert-title">Intro to IoT & Embedded Systems</div>
+            <div class="cert-issuer">Coursera</div>
+            <div class="cert-date">2025</div>
+          </div>
+        </div>
+        <div class="cert-card" data-full-img="cyber.png">
+          <img class="cert-img" src="Cyber.jpg" alt="Cybersecurity">
+          <div class="cert-info">
+            <div class="cert-title">Cybersecurity & IoT</div>
+            <div class="cert-issuer">Industry Cert</div>
+            <div class="cert-date">2025</div>
+          </div>
+        </div>
+        <div class="cert-card" data-full-img="IAI.png">
+          <img class="cert-img" src="ai.jpg" alt="AI">
+          <div class="cert-info">
+            <div class="cert-title">Intro to Artificial Intelligence (AI)</div>
+            <div class="cert-issuer">AI Cert</div>
+            <div class="cert-date">2025</div>
+          </div>
+        </div>
+        <div class="cert-card" data-full-img="cert-1020.jpg">
+          <img class="cert-img" src="logo 1020.png" alt="Safety">
+          <div class="cert-info">
+            <div class="cert-title">1020 Safety Training Consultancy</div>
+            <div class="cert-issuer">Safety Org</div>
+            <div class="cert-date">2025</div>
+          </div>
+        </div>
+        <div class="cert-card" data-full-img="dmw cert.jpg">
+          <img class="cert-img" src="dmw.png" alt="DMW">
+          <div class="cert-info">
+            <div class="cert-title">DMW Internship Certificate</div>
+            <div class="cert-issuer">Dept of Migrant Workers</div>
+            <div class="cert-date">2025</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CV Section -->
+  <section id="cv">
+  <div class="container">
+    <h2 class="section-title">📄 Curriculum Vitae</h2>
+    <div class="cv-section">
+      <div class="cv-text">
+        <h3>Marden Barangan — Computer Engineering</h3>
+        <p>Intern @ Dept of Migrant Workers | Arduino & Web Dev | IoT Enthusiast</p>
+        <p style="margin-top: 0.5rem; color: var(--text-secondary);">📞 0995 306 9825 | 📧 mardenbarangan0728@gmail.com | Laoag City, Ilocos Norte</p>
+      </div>
+      <div class="cv-actions">
+        <a href="marde-cv.pdf" download class="btn-cv">
+          <i class="fas fa-file-pdf"></i> Download CV (PDF)
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Let’s connect</h2>
+      <div class="contact-wrapper">
+        <div class="contact-info">
+          <h3>Get in touch</h3>
+          <p>Have a project, collaboration, or internship opportunity? I'm open to work and innovation.</p>
+          <div style="margin-top: 1.5rem;">
+            <p><i class="fas fa-envelope"></i> mardenbarangan0728@gmail.com</p>
+            <p><i class="fab fa-github"></i> github.com/mardenbarangan</p>
+            <p><i class="fab fa-linkedin"></i> linkedin.com/in/mardenbarangan</p>
+            <p><i class="fas fa-phone"></i> 0995 306 9825</p>
+          </div>
+        </div>
+        <div class="contact-form">
+          <form id="demo-contact-form">
+            <div class="form-group"><input type="text" placeholder="Your name" id="name" required></div>
+            <div class="form-group"><input type="email" placeholder="Email address" id="email" required></div>
+            <div class="form-group"><textarea rows="3" placeholder="Message" id="message" required></textarea></div>
+            <button type="submit" class="submit-btn">Send message <i class="fas fa-paper-plane"></i></button>
+            <p class="form-feedback" style="margin-top: 10px; font-size: 0.8rem;"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="social-links">
+      <a href="#"><i class="fab fa-github"></i></a>
+      <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+    </div>
+    <p>© 2026 Marden Barangan — Computer Engineering Portfolio!</p>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTopBtn"><i class="fas fa-arrow-up"></i></button>
+
+<!-- Fire Modal -->
+<div id="fireModal" class="fire-modal">
+  <div class="modal-content">
+    <div class="fire-bg">
+      <img id="modalImage" class="modal-img" src="" alt="Expanded">
+    </div>
+    <div class="close-modal-btn" id="closeModalBtn">&times;</div>
+  </div>
+</div>
+
+<!-- Lightbox for certificates -->
+<div id="certLightbox" class="lightbox">
+  <img id="lightboxImg" src="" alt="Certificate Full View">
+</div>
+
+<script>
+  (function() {
+    // Dark mode
+    const toggleBtn = document.getElementById('darkmode-toggle');
+    const body = document.body;
+    const iconSpan = toggleBtn.querySelector('i');
+    const textSpan = toggleBtn.querySelector('span');
+    function setTheme(isDark) {
+      if(isDark) { body.classList.add('dark'); iconSpan.className = 'fas fa-sun'; textSpan.innerText = ' Light'; localStorage.setItem('theme', 'dark'); }
+      else { body.classList.remove('dark'); iconSpan.className = 'fas fa-moon'; textSpan.innerText = ' Dark'; localStorage.setItem('theme', 'light'); }
+    }
+    const saved = localStorage.getItem('theme');
+    if(saved === 'dark') setTheme(true);
+    else if(saved === 'light') setTheme(false);
+    else setTheme(window.matchMedia('(prefers-color-scheme: dark)').matches);
+    toggleBtn.addEventListener('click', () => setTheme(!body.classList.contains('dark')));
+
+    // Back to top
+    const backBtn = document.getElementById('backToTopBtn');
+    window.addEventListener('scroll', () => { if(window.scrollY > 400) backBtn.classList.add('show'); else backBtn.classList.remove('show'); });
+    backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Smooth scroll nav
+    document.querySelectorAll('.nav-links a[href^="#"], .btn-primary[href="#projects"], .btn-outline[href="#cv"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if(href && href.startsWith('#')) { e.preventDefault(); const targetId = href.substring(1); const target = document.getElementById(targetId); if(target) target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      });
+    });
+
+    // Tilt effect
+    const tiltContainer = document.getElementById('tiltContainer');
+    if(tiltContainer) {
+      const tiltInner = tiltContainer.querySelector('.tilt-inner');
+      let bounds = tiltContainer.getBoundingClientRect();
+      window.addEventListener('resize', () => { bounds = tiltContainer.getBoundingClientRect(); });
+      tiltContainer.addEventListener('mousemove', (e) => {
+        const mouseX = e.clientX - bounds.left;
+        const mouseY = e.clientY - bounds.top;
+        const centerX = bounds.width / 2;
+        const centerY = bounds.height / 2;
+        const rotateY = ((mouseX - centerX) / centerX) * 12;
+        const rotateX = ((mouseY - centerY) / centerY) * -12;
+        tiltInner.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+      });
+      tiltContainer.addEventListener('mouseleave', () => {
+        tiltInner.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      });
+    }
+
+    // Fire modal
+    const avatarTrigger = document.getElementById('profileAvatarTrigger');
+    const modal = document.getElementById('fireModal');
+    const modalImg = document.getElementById('modalImage');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    function openFireModal() { modalImg.src = "https://picsum.photos/id/83/500/500"; modal.classList.add('active'); document.body.style.overflow = 'hidden'; }
+    function closeModal() { modal.classList.remove('active'); document.body.style.overflow = ''; }
+    if(avatarTrigger) avatarTrigger.addEventListener('click', openFireModal);
+    if(closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+    if(modal) modal.addEventListener('click', (e) => { if(e.target === modal) closeModal(); });
+    document.addEventListener('keydown', (e) => { if(e.key === 'Escape' && modal && modal.classList.contains('active')) closeModal(); });
+
+    // Certificate Lightbox (click on card)
+    const lightbox = document.getElementById('certLightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const certCards = document.querySelectorAll('.cert-card');
+    certCards.forEach(card => {
+      card.addEventListener('click', (e) => {
+        e.stopPropagation();
+        let fullImg = card.getAttribute('data-full-img');
+        if(fullImg && fullImg !== 'path/to/your/cert4.jpg') {
+          fullImg = fullImg.replace(/ /g, '%20');
+          lightboxImg.src = fullImg;
+          lightbox.classList.add('active');
+          document.body.style.overflow = 'hidden';
+        } else {
+          alert('⚠️ Certificate image not found. Please check the file path.');
+        }
+      });
+    });
+    lightbox.addEventListener('click', () => {
+      lightbox.classList.remove('active');
+      document.body.style.overflow = '';
+      lightboxImg.src = '';
+    });
+    document.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape' && lightbox.classList.contains('active')) {
+        lightbox.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    });
+
+    // Scroll animation: reveal projects and certificates when they come into view
+    const animatedElements = document.querySelectorAll('.project-card, .cert-card');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    animatedElements.forEach(el => observer.observe(el));
+
+    // CV PDF Generation
+    const downloadBtn = document.getElementById('downloadCvBtn');
+    const cvStatus = document.getElementById('cvStatus');
+    function generateAndDownloadCV() {
+      if(typeof window.jspdf === 'undefined') {
+        cvStatus.innerHTML = '<span style="color:#ef4444;">❌ PDF library not loaded. Refresh page.</span>';
+        return;
+      }
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(22);
+      doc.setTextColor(0, 51, 102);
+      doc.text("MARDEN BARANGAN", 20, 20);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(11);
+      doc.setTextColor(80);
+      doc.text("Computer Engineering Student | IoT & Web Developer", 20, 28);
+      doc.setDrawColor(200);
+      doc.line(20, 32, 190, 32);
+      doc.setFontSize(9);
+      doc.setTextColor(60);
+      doc.text("📞 0995 306 9825   |   ✉ mardenbarangan0728@gmail.com   |   📍 Laoag City, Ilocos Norte", 20, 42);
+      let y = 52;
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(12);
+      doc.setTextColor(0, 51, 102);
+      doc.text("PROFESSIONAL SUMMARY", 20, y);
+      y += 6;
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(9);
+      doc.setTextColor(0);
+      const summary = "Dynamic Computer Engineering student and intern with hands-on experience in software development, web development, and embedded systems. Proficient in integrating hardware and software solutions, building dynamic interfaces, and developing real-world Arduino-based automation projects. Strong problem-solving and teamwork skills, committed to delivering innovative technology solutions.";
+      const splitSummary = doc.splitTextToSize(summary, 170);
+      doc.text(splitSummary, 20, y);
+      y += splitSummary.length * 5 + 6;
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(12);
+      doc.setTextColor(0, 51, 102);
+      doc.text("SKILLS", 20, y);
+      y += 6;
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(9);
+      const skills = ["• C++, Python, JavaScript", "• HTML5, CSS3, React basics", "• Arduino & Embedded Systems", "• Circuit Design & Troubleshooting", "• Hardware-Software Integration", "• Git, Microsoft Office", "• Problem-Solving & Team Collaboration"];
+      skills.forEach(s => { doc.text(s, 25, y); y += 5; });
+      y += 4;
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(12);
+      doc.setTextColor(0, 51, 102);
+      doc.text("PROJECTS", 20, y);
+      y += 6;
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(9);
+      doc.text("Arduino-Based Real-Time Automation System", 25, y);
+      y += 4;
+      doc.text("- Developed real-world embedded automation using Arduino and C++, integrated sensors.", 30, y);
+      y += 4;
+      doc.text("- Built dynamic interfaces for monitoring and control.", 30, y);
+      y += 6;
+      doc.text("Web-Based Monitoring Interface", 25, y);
+      y += 4;
+      doc.text("- Created responsive web apps with HTML, CSS, JavaScript for real-time data visualization.", 30, y);
+      y += 8;
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(12);
+      doc.setTextColor(0, 51, 102);
+      doc.text("EXPERIENCE", 20, y);
+      y += 6;
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(9);
+      doc.text("Intern, Department of Migrant Workers — Ortigas Ave, EDSA", 25, y);
+      doc.text("June 2025 - August 2025", 150, y);
+      y += 4;
+      doc.text("- Developed dynamic web interfaces and Arduino-based automation projects.", 30, y);
+      y += 4;
+      doc.text("- Performed hardware-software integration & troubleshooting for embedded systems.", 30, y);
+      y += 4;
+      doc.text("- Collaborated with team to design technology solutions for operational efficiency.", 30, y);
+      y += 8;
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(12);
+      doc.setTextColor(0, 51, 102);
+      doc.text("EDUCATION", 20, y);
+      y += 6;
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(9);
+      doc.text("Bachelor of Science in Computer Engineering", 25, y);
+      y += 4;
+      doc.text("Northwestern University, Laoag City, Ilocos Norte", 30, y);
+      y += 8;
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(12);
+      doc.setTextColor(0, 51, 102);
+      doc.text("CERTIFICATIONS", 20, y);
+      y += 6;
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(9);
+      const certs = ["• Introduction to the Internet of Things and Embedded systems", "• 1020 Safety training Consultancy Services", "• Cybersecurity and the Internet of Things", "• Department of Migrant Workers Internship Certificate", "• Introduction to Artificial Intelligence (AI)"];
+      certs.forEach(c => { doc.text(c, 25, y); y += 5; });
+      doc.save("Marden_Barangan_CV.pdf");
+      cvStatus.innerHTML = '<i class="fas fa-check-circle" style="color: #22c55e;"></i> ✅ CV downloaded successfully!';
+      setTimeout(() => { if(cvStatus.innerHTML.includes('downloaded')) cvStatus.innerHTML = ''; }, 4000);
+    }
+    if(downloadBtn) downloadBtn.addEventListener('click', (e) => { e.preventDefault(); generateAndDownloadCV(); });
+
+    // Contact form
+    const form = document.getElementById('demo-contact-form');
+    const feedback = document.querySelector('.form-feedback');
+    if(form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const msg = document.getElementById('message').value.trim();
+        if(!name || !email || !msg) { feedback.innerHTML = '<span style="color:#ef4444;">Please fill all fields.</span>'; setTimeout(() => feedback.innerHTML = '', 2500); return; }
+        if(!email.includes('@') || !email.includes('.')) { feedback.innerHTML = '<span style="color:#ef4444;">Enter a valid email.</span>'; setTimeout(() => feedback.innerHTML = '', 2500); return; }
+        feedback.innerHTML = '<span style="color:#22c55e;"><i class="fas fa-check"></i> Thanks! I\'ll reply soon.</span>';
+        form.reset();
+        setTimeout(() => feedback.innerHTML = '', 4000);
+      });
+    }
+  })();
+</script>
+</body>
+</html>
